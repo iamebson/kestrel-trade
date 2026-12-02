@@ -16,7 +16,7 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
 
   if (points.length === 0) {
     return (
-      <div className="h-56 flex items-center justify-center text-sm text-slate-500">
+      <div className="h-56 flex items-center justify-center text-sm text-slate-500 dark:text-slate-400">
         Run a backtest to view the historical equity curve.
       </div>
     );
@@ -61,9 +61,9 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
         <div className="flex items-center gap-3 font-mono tabular-nums">
-          <span className="text-slate-900 font-semibold">
+          <span className="text-slate-900 dark:text-slate-100 font-semibold">
             {new Date(activePt.timestamp).toLocaleString('en-US', {
               month: 'short',
               day: 'numeric',
@@ -71,13 +71,13 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
               minute: '2-digit',
             })}
           </span>
-          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
           <span>Equity ${activePt.equity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-          <span className={diffPct >= 0 ? 'text-emerald-700 font-medium' : 'text-red-700 font-medium'}>
+          <span className={diffPct >= 0 ? 'text-emerald-700 dark:text-emerald-400 font-medium' : 'text-red-700 dark:text-red-400 font-medium'}>
             ({diffPct >= 0 ? '+' : ''}{diffPct.toFixed(2)}%)
           </span>
         </div>
-        <div className="text-xs text-slate-500 font-mono tabular-nums">
+        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
           Baseline ${initialCapital.toLocaleString('en-US', { minimumFractionDigits: 2 })}
         </div>
       </div>
@@ -111,11 +111,11 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
           const y = padTop + ratio * chartH;
           return (
             <g key={idx}>
-              <line x1={padLeft} y1={y} x2={width - padRight} y2={y} stroke="#E2E8F0" strokeWidth="1" />
+              <line x1={padLeft} y1={y} x2={width - padRight} y2={y} className="stroke-slate-200 dark:stroke-slate-800" strokeWidth="1" />
               <text
                 x={width - padRight + 8}
                 y={y + 4}
-                fill="#64748B"
+                className="fill-slate-500 dark:fill-slate-400"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -130,7 +130,7 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
           y1={baselineY}
           x2={width - padRight}
           y2={baselineY}
-          stroke="#94A3B8"
+          className="stroke-slate-400 dark:stroke-slate-600"
           strokeWidth="1"
           strokeDasharray="4 4"
         />
@@ -145,12 +145,11 @@ export function EquityCurveChart({ points, initialCapital }: EquityCurveChartPro
               y1={padTop}
               x2={xFor(activeIdx)}
               y2={height - padBottom}
-              stroke="#0F172A"
-              strokeOpacity="0.25"
+              className="stroke-slate-900/25 dark:stroke-slate-200/35"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
-            <circle cx={xFor(activeIdx)} cy={yFor(activePt.equity)} r="4" fill={strokeColor} stroke="#FFFFFF" strokeWidth="1.5" />
+            <circle cx={xFor(activeIdx)} cy={yFor(activePt.equity)} r="4" fill={strokeColor} className="stroke-white dark:stroke-slate-900" strokeWidth="1.5" />
           </g>
         )}
       </svg>

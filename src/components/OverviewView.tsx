@@ -85,14 +85,14 @@ export function OverviewView({
   return (
     <div className="space-y-6">
       {data.dailyMetrics.kill_switch_triggered && (
-        <div className="bg-red-50 border border-red-200 rounded-lg px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/70 rounded-lg px-5 py-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
+            <ShieldAlert className="w-5 h-5 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-red-900">
+              <p className="text-sm font-semibold text-red-900 dark:text-red-200">
                 Daily Drawdown Kill Switch Active
               </p>
-              <p className="text-sm text-red-800 mt-0.5">
+              <p className="text-sm text-red-800 dark:text-red-300 mt-0.5">
                 New buy orders are blocked because realized daily loss reached the {data.config.max_daily_drawdown_pct}% limit.
               </p>
             </div>
@@ -100,7 +100,7 @@ export function OverviewView({
           <button
             type="button"
             onClick={() => void onResetKillSwitch()}
-            className="px-4 py-2 text-xs font-semibold text-red-900 bg-white border border-red-300 rounded-md hover:bg-red-100 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold text-red-900 dark:text-red-200 bg-white dark:bg-slate-900 border border-red-300 dark:border-red-800 rounded-md hover:bg-red-100 dark:hover:bg-red-950 transition-colors whitespace-nowrap shrink-0"
           >
             Reset Kill Switch
           </button>
@@ -108,22 +108,22 @@ export function OverviewView({
       )}
 
       {/* 4-column flat metric strip */}
-      <section className="bg-white border border-slate-200 rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
         <div className="p-5">
-          <p className="text-xs font-medium text-slate-500">Total Account Equity</p>
-          <p className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total Account Equity</p>
+          <p className="mt-1.5 text-2xl font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
             ${data.totalEquity.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             {data.config.bot_mode === 'live' ? 'Live Ledger' : 'Paper Simulation Ledger'}
           </p>
         </div>
 
         <div className="p-5">
-          <p className="text-xs font-medium text-slate-500">Today Realized PnL</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Today Realized PnL</p>
           <p
             className={`mt-1.5 text-2xl font-semibold font-mono tabular-nums ${
-              data.dailyMetrics.realized_pnl >= 0 ? 'text-emerald-700' : 'text-red-700'
+              data.dailyMetrics.realized_pnl >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
             }`}
           >
             {data.dailyMetrics.realized_pnl >= 0 ? '+' : '-'}$
@@ -132,32 +132,32 @@ export function OverviewView({
               maximumFractionDigits: 2,
             })}
           </p>
-          <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
             {pnlPct >= 0 ? '+' : ''}
             {pnlPct.toFixed(2)}% vs ${startingEq.toLocaleString('en-US', { maximumFractionDigits: 0 })} start
           </p>
         </div>
 
         <div className="p-5">
-          <p className="text-xs font-medium text-slate-500">Risk Guardrails</p>
-          <p className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Risk Guardrails</p>
+          <p className="mt-1.5 text-2xl font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
             {data.config.max_position_pct}% / {data.config.max_open_positions} max
           </p>
-          <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
             Daily stop at -{data.config.max_daily_drawdown_pct}% drawdown
           </p>
         </div>
 
         <div className="p-5">
-          <p className="text-xs font-medium text-slate-500">Active Strategies</p>
-          <p className="mt-1.5 text-2xl font-semibold text-slate-900 font-mono tabular-nums">
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Active Strategies</p>
+          <p className="mt-1.5 text-2xl font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
             {enabledCount} of {data.strategies.length}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             <button
               type="button"
               onClick={() => onNavigate('strategies')}
-              className="text-blue-700 hover:underline font-medium"
+              className="text-blue-700 dark:text-blue-400 hover:underline font-medium"
             >
               Adjust strategy parameters
             </button>
@@ -166,20 +166,20 @@ export function OverviewView({
       </section>
 
       {/* Primary Chart Panel */}
-      <section className="bg-white border border-slate-200 rounded-lg p-4 sm:p-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-4 sm:p-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Market Candles & Strategy Indicators
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {selectedStrategy ? `${selectedStrategy.symbol} · ${selectedStrategy.timeframe} timeframe` : 'Select a strategy'}
               <span aria-hidden="true" className="mx-1.5">·</span>
               <span>{chartSource === 'coinbase' ? 'Live Coinbase Exchange feed' : 'Deterministic market feed'}</span>
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-x-auto max-w-full">
             {data.strategies.map((strat) => (
               <button
                 key={strat.id}
@@ -187,8 +187,8 @@ export function OverviewView({
                 onClick={() => setSelectedStrategyId(strat.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   selectedStrategy?.id === strat.id
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {strat.symbol} · {strat.display_name.split('(')[0].trim()}
@@ -199,7 +199,7 @@ export function OverviewView({
 
         <div className="pt-4">
           {chartLoading && candles.length === 0 ? (
-            <div className="h-72 bg-slate-50 rounded-md animate-pulse" />
+            <div className="h-72 bg-slate-50 dark:bg-slate-800/50 rounded-md animate-pulse" />
           ) : (
             <CandlestickChart
               candles={candles}
@@ -213,18 +213,18 @@ export function OverviewView({
 
       {/* Signals & Balances */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <section className="lg:col-span-2 bg-white border border-slate-200 rounded-lg">
-          <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <section className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+          <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">Strategy Signals</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Strategy Signals</h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Deterministic rule evaluation on the latest candle window
               </p>
             </div>
             <button
               type="button"
               onClick={() => void onRefresh()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 border border-slate-200 rounded-md hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -232,35 +232,35 @@ export function OverviewView({
           </div>
 
           {actionMsg && (
-            <div className="px-4 sm:px-6 py-2.5 bg-slate-50 border-b border-slate-200 text-xs text-slate-700">
+            <div className="px-4 sm:px-6 py-2.5 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
               {actionMsg}
             </div>
           )}
 
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {data.strategies.map((strat) => {
               const snap = data.signals.find((s) => s.strategyId === strat.id);
               const action = snap?.signal.action ?? 'hold';
               const actionColor =
                 action === 'buy'
-                  ? 'text-emerald-700'
+                  ? 'text-emerald-700 dark:text-emerald-400'
                   : action === 'sell'
-                  ? 'text-red-700'
-                  : 'text-slate-700';
+                  ? 'text-red-700 dark:text-red-400'
+                  : 'text-slate-700 dark:text-slate-300';
 
               return (
                 <div key={strat.id} className="px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900">{strat.display_name}</span>
-                      <span className="text-xs text-slate-400">·</span>
-                      <span className="text-xs font-mono text-slate-600">{strat.symbol} / {strat.timeframe}</span>
-                      <span className="text-xs text-slate-400">·</span>
-                      <span className={`text-xs font-medium ${strat.is_enabled ? 'text-emerald-700' : 'text-slate-500'}`}>
+                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{strat.display_name}</span>
+                      <span className="text-xs text-slate-400 dark:text-slate-600">·</span>
+                      <span className="text-xs font-mono text-slate-600 dark:text-slate-400">{strat.symbol} / {strat.timeframe}</span>
+                      <span className="text-xs text-slate-400 dark:text-slate-600">·</span>
+                      <span className={`text-xs font-medium ${strat.is_enabled ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
                         {strat.is_enabled ? 'Enabled' : 'Disabled'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       {snap?.signal.reason ?? 'Awaiting first evaluation tick.'}
                     </p>
                   </div>
@@ -270,7 +270,7 @@ export function OverviewView({
                       <p className={`text-xs font-semibold capitalize ${actionColor}`}>
                         Signal: {action}
                       </p>
-                      <p className="text-xs font-mono tabular-nums text-slate-500">
+                      <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                         {snap ? `$${snap.lastPrice.toLocaleString('en-US', { minimumFractionDigits: 2 })}` : '—'}
                       </p>
                     </div>
@@ -281,7 +281,7 @@ export function OverviewView({
                           type="button"
                           disabled={busyOrder !== null}
                           onClick={() => void handleTestOrder(strat.id, 'buy')}
-                          className="px-2.5 py-1.5 text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded hover:bg-emerald-100 disabled:opacity-50 whitespace-nowrap"
+                          className="px-2.5 py-1.5 text-xs font-medium text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-50 whitespace-nowrap"
                         >
                           Test Buy
                         </button>
@@ -289,7 +289,7 @@ export function OverviewView({
                           type="button"
                           disabled={busyOrder !== null}
                           onClick={() => void handleTestOrder(strat.id, 'sell')}
-                          className="px-2.5 py-1.5 text-xs font-medium text-red-800 bg-red-50 border border-red-200 rounded hover:bg-red-100 disabled:opacity-50 whitespace-nowrap"
+                          className="px-2.5 py-1.5 text-xs font-medium text-red-800 dark:text-red-300 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded hover:bg-red-100 dark:hover:bg-red-900/60 disabled:opacity-50 whitespace-nowrap"
                         >
                           Test Sell
                         </button>
@@ -302,31 +302,31 @@ export function OverviewView({
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-lg">
-          <div className="px-4 sm:px-6 py-4 border-b border-slate-200">
-            <h2 className="text-base font-semibold text-slate-900">Account Balances</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+        <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+          <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Account Balances</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               {data.config.bot_mode === 'live' ? 'Live mode holdings' : 'Paper simulation holdings'}
             </p>
           </div>
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {data.balances.map((bal) => (
               <div key={bal.asset} className="px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">{bal.asset}</p>
-                  <p className="text-xs font-mono tabular-nums text-slate-500">
+                  <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{bal.asset}</p>
+                  <p className="text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
                     {bal.asset === 'USD'
                       ? 'Quote currency'
                       : `@ $${bal.unitPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                   </p>
                 </div>
                 <div className="text-right font-mono tabular-nums">
-                  <p className="text-sm font-medium text-slate-900">
+                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                     {bal.asset === 'USD'
                       ? `$${bal.free.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                       : bal.free.toFixed(6)}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     ${bal.usdValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </p>
                 </div>
@@ -337,16 +337,16 @@ export function OverviewView({
       </div>
 
       {/* Recent Orders */}
-      <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Order History</h2>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Order History</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               All orders evaluated by the risk manager across backtest, paper, and live adapters
             </p>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg overflow-x-auto max-w-full">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-x-auto max-w-full">
             {(['all', 'paper', 'backtest', 'live'] as const).map((m) => (
               <button
                 key={m}
@@ -354,8 +354,8 @@ export function OverviewView({
                 onClick={() => setOrderModeFilter(m)}
                 className={`px-3 py-1 text-xs font-medium rounded-md capitalize transition-colors whitespace-nowrap shrink-0 ${
                   orderModeFilter === m
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {m}
@@ -366,44 +366,44 @@ export function OverviewView({
 
         {filteredOrders.length === 0 ? (
           <div className="px-4 sm:px-6 py-12 text-center">
-            <p className="text-sm font-medium text-slate-700">No orders recorded for this filter yet.</p>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-300">No orders recorded for this filter yet.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               Start the bot in Paper mode, use Test Buy above, or run a historical Backtest to inspect simulated fills.
             </p>
           </div>
         ) : (
           <>
             {/* Mobile Order Cards */}
-            <div className="md:hidden divide-y divide-slate-200">
+            <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800">
               {filteredOrders.map((ord) => (
                 <div key={ord.id} className="p-4 space-y-2 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
                         className={`font-semibold capitalize ${
-                          ord.side === 'buy' ? 'text-emerald-700' : 'text-red-700'
+                          ord.side === 'buy' ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
                         }`}
                       >
                         {ord.side}
                       </span>
-                      <span className="font-mono font-semibold text-slate-900">{ord.symbol}</span>
-                      <span className="text-slate-400">·</span>
-                      <span className="capitalize text-slate-600">{ord.mode}</span>
+                      <span className="font-mono font-semibold text-slate-900 dark:text-slate-100">{ord.symbol}</span>
+                      <span className="text-slate-400 dark:text-slate-600">·</span>
+                      <span className="capitalize text-slate-600 dark:text-slate-400">{ord.mode}</span>
                     </div>
                     <span
                       className={`capitalize font-medium ${
                         ord.status === 'filled'
-                          ? 'text-emerald-700'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : ord.status === 'rejected'
-                          ? 'text-red-700'
-                          : 'text-amber-700'
+                          ? 'text-red-700 dark:text-red-400'
+                          : 'text-amber-700 dark:text-amber-400'
                       }`}
                     >
                       {ord.status}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between font-mono tabular-nums text-slate-700">
+                  <div className="flex items-center justify-between font-mono tabular-nums text-slate-700 dark:text-slate-300">
                     <span>
                       {ord.qty.toFixed(6)} @ $
                       {ord.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -411,18 +411,18 @@ export function OverviewView({
                     <span
                       className={
                         ord.pnl === null
-                          ? 'text-slate-400'
+                          ? 'text-slate-400 dark:text-slate-500'
                           : ord.pnl >= 0
-                          ? 'text-emerald-700 font-medium'
-                          : 'text-red-700 font-medium'
+                          ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                          : 'text-red-700 dark:text-red-400 font-medium'
                       }
                     >
                       {ord.pnl === null ? '—' : `${ord.pnl >= 0 ? '+' : '-'}$${Math.abs(ord.pnl).toFixed(2)}`}
                     </span>
                   </div>
 
-                  <p className="text-slate-600 leading-relaxed">{ord.reason ?? '—'}</p>
-                  <p className="font-mono tabular-nums text-slate-400">{ord.created_at}</p>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{ord.reason ?? '—'}</p>
+                  <p className="font-mono tabular-nums text-slate-400 dark:text-slate-500">{ord.created_at}</p>
                 </div>
               ))}
             </div>
@@ -431,7 +431,7 @@ export function OverviewView({
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-xs font-medium text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">Time</th>
                     <th className="py-2.5 px-4">Mode</th>
                     <th className="py-2.5 px-4">Symbol</th>
@@ -443,36 +443,36 @@ export function OverviewView({
                     <th className="py-2.5 px-4">Reason</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-xs">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
                   {filteredOrders.map((ord) => (
-                    <tr key={ord.id} className="hover:bg-slate-50">
-                      <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 whitespace-nowrap">
+                    <tr key={ord.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <td className="py-2.5 px-4 font-mono tabular-nums text-slate-600 dark:text-slate-400 whitespace-nowrap">
                         {ord.created_at}
                       </td>
-                      <td className="py-2.5 px-4 capitalize text-slate-700 whitespace-nowrap">{ord.mode}</td>
-                      <td className="py-2.5 px-4 font-mono font-medium text-slate-900 whitespace-nowrap">
+                      <td className="py-2.5 px-4 capitalize text-slate-700 dark:text-slate-300 whitespace-nowrap">{ord.mode}</td>
+                      <td className="py-2.5 px-4 font-mono font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
                         {ord.symbol}
                       </td>
                       <td
                         className={`py-2.5 px-4 font-semibold capitalize whitespace-nowrap ${
-                          ord.side === 'buy' ? 'text-emerald-700' : 'text-red-700'
+                          ord.side === 'buy' ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
                         }`}
                       >
                         {ord.side}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-800 whitespace-nowrap">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200 whitespace-nowrap">
                         {ord.qty.toFixed(6)}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-800 whitespace-nowrap">
+                      <td className="py-2.5 px-4 text-right font-mono tabular-nums text-slate-800 dark:text-slate-200 whitespace-nowrap">
                         ${ord.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </td>
                       <td
                         className={`py-2.5 px-4 text-right font-mono tabular-nums whitespace-nowrap ${
                           ord.pnl === null
-                            ? 'text-slate-400'
+                            ? 'text-slate-400 dark:text-slate-500'
                             : ord.pnl >= 0
-                            ? 'text-emerald-700 font-medium'
-                            : 'text-red-700 font-medium'
+                            ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                            : 'text-red-700 dark:text-red-400 font-medium'
                         }`}
                       >
                         {ord.pnl === null ? '—' : `${ord.pnl >= 0 ? '+' : '-'}$${Math.abs(ord.pnl).toFixed(2)}`}
@@ -480,15 +480,15 @@ export function OverviewView({
                       <td
                         className={`py-2.5 px-4 capitalize font-medium whitespace-nowrap ${
                           ord.status === 'filled'
-                            ? 'text-emerald-700'
+                            ? 'text-emerald-700 dark:text-emerald-400'
                             : ord.status === 'rejected'
-                            ? 'text-red-700'
-                            : 'text-amber-700'
+                            ? 'text-red-700 dark:text-red-400'
+                            : 'text-amber-700 dark:text-amber-400'
                         }`}
                       >
                         {ord.status}
                       </td>
-                      <td className="py-2.5 px-4 text-slate-600 max-w-xs truncate" title={ord.reason ?? ''}>
+                      <td className="py-2.5 px-4 text-slate-600 dark:text-slate-400 max-w-xs truncate" title={ord.reason ?? ''}>
                         {ord.reason ?? '—'}
                       </td>
                     </tr>

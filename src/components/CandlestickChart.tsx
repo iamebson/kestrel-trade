@@ -29,7 +29,7 @@ export function CandlestickChart({ candles, indicators, strategyType, symbol }: 
 
   if (candles.length === 0) {
     return (
-      <div className="h-72 flex items-center justify-center text-sm text-slate-500">
+      <div className="h-72 flex items-center justify-center text-sm text-slate-500 dark:text-slate-400">
         No candle data available for {symbol}.
       </div>
     );
@@ -103,19 +103,19 @@ export function CandlestickChart({ candles, indicators, strategyType, symbol }: 
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
         <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
-          <span className="font-semibold text-slate-900">{formatTimeLabel(activeCandle.timestamp)}</span>
-          <span aria-hidden="true" className="text-slate-300">·</span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">{formatTimeLabel(activeCandle.timestamp)}</span>
+          <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
           <span>O {formatPrice(activeCandle.open)}</span>
           <span>H {formatPrice(activeCandle.high)}</span>
           <span>L {formatPrice(activeCandle.low)}</span>
-          <span className={activeCandle.close >= activeCandle.open ? 'text-emerald-700 font-medium' : 'text-red-700 font-medium'}>
+          <span className={activeCandle.close >= activeCandle.open ? 'text-emerald-700 dark:text-emerald-400 font-medium' : 'text-red-700 dark:text-red-400 font-medium'}>
             C {formatPrice(activeCandle.close)}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-500 dark:text-slate-400">
           {strategyType === 'trend_follow' ? (
             <>
               <span className="inline-flex items-center gap-1.5">
@@ -179,13 +179,13 @@ export function CandlestickChart({ candles, indicators, strategyType, symbol }: 
                 y1={g.y}
                 x2={width - padRight}
                 y2={g.y}
-                stroke="#E2E8F0"
+                className="stroke-slate-200 dark:stroke-slate-800"
                 strokeWidth="1"
               />
               <text
                 x={width - padRight + 8}
                 y={g.y + 4}
-                fill="#64748B"
+                className="fill-slate-500 dark:fill-slate-400"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
@@ -239,8 +239,7 @@ export function CandlestickChart({ candles, indicators, strategyType, symbol }: 
               y1={padTop}
               x2={padLeft + hoverIdx * stepX + stepX / 2}
               y2={height - padBottom}
-              stroke="#0F172A"
-              strokeOpacity="0.25"
+              className="stroke-slate-900/25 dark:stroke-slate-200/35"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -261,7 +260,7 @@ export function CandlestickChart({ candles, indicators, strategyType, symbol }: 
                 x={x}
                 y={height - 6}
                 textAnchor={anchor}
-                fill="#64748B"
+                className="fill-slate-500 dark:fill-slate-400"
                 fontSize="10"
                 fontFamily="JetBrains Mono, monospace"
               >
